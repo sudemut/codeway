@@ -1,0 +1,16 @@
+[
+  {
+    "key": "scroll",
+    "value": "5",
+    "description": "Index of Scroll Paywall for free users",
+    "projectId": "project-1",
+    "countryOverrides": {"TR": "8"}
+  },
+  {
+    "key": "scroll_limit",
+    "value": "13",
+    "description": "Index of Scroll Limit Paywall for free users",
+    "projectId": "project-1",
+    "countryOverrides": {}
+  }
+]

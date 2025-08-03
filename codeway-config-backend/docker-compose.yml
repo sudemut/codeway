@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  codeway-backend:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - FRONTEND_URL=http://localhost:8080
+      - API_TOKEN=7b92e983-4d8e-4ad0-9013-b109a12c6489
+      # Firebase environment variables removed - using JSON file instead
+    volumes:
+      - ./logs:/app/logs
+      - ./codeway-cabd2-firebase-adminsdk-fbsvc-16587616d3.json:/app/codeway-cabd2-firebase-adminsdk-fbsvc-16587616d3.json
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s 
